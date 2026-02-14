@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine Mahishya & Royan 💖</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+      overflow: hidden;
+      color: #333;
+    }
+
+    /* ===== HEART BACKGROUND ===== */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      color: rgba(255, 105, 180, 0.6);
+      font-size: 20px;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* ===== POPUP ===== */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .popup-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 320px;
+      animation: fadeIn 1s;
+    }
+
+    .popup-content h2 {
+      color: #ff4f9a;
+      margin-bottom: 20px;
+    }
+
+    .popup-content button {
+      padding: 10px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #yesBtn {
+      background: #ff4f9a;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ddd;
+      position: absolute;
+    }
+
+    /* ===== SLIDES ===== */
+    .slides {
+      display: flex;
+      width: 400%;
+      height: 100vh;
+      transition: transform 1s ease;
+    }
+
+    .slide {
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1, h2 {
+      color: #ff4f9a;
+      margin-bottom: 15px;
+    }
+
+    p {
+      max-width: 600px;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 30px;
+      border-radius: 30px;
+      border: none;
+      background: #ff4f9a;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .fade {
+      animation: fadeIn 2s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- MUSIK ROMANTIS (AUTO PLAY SETELAH YES) -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/02/14/audio_3f3cbb9c18.mp3" type="audio/mpeg">
+</audio>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2>
+      Selamat Valentine Sayang ❤️<br><br>
+      Kamu mau terus sama aku nggak?
+    </h2>
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 🙃</button>
+  </div>
+</div>
+
+<!-- SLIDES -->
+<div class="slides" id="slides">
+
+  <!-- SLIDE 1 -->
+  <div class="slide">
+    <h1>Happy Valentine 💖</h1>
+    <p>
+      Ini Valentine kedua kita bareng...<br>
+      Aku bersyukur banget punya kamu, Royan 🥺❤️<br><br>
+      Terima kasih sudah hadir dan memilih aku,
+      setiap hari.
+    </p>
+    <button class="btn" onclick="nextSlide()">Lanjut</button>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide fade">
+    <h2>Tentang Kita 💕</h2>
+    <p>
+      Aku nggak tahu masa depan bakal seperti apa,<br>
+      tapi satu hal yang aku yakin,<br>
+      aku mau menjalaninya sama kamu.<br><br>
+      Pelan-pelan, bareng-bareng,
+      dengan cinta yang terus tumbuh 💗
+    </p>
+    <button class="btn" onclick="nextSlide()">Lanjut</button>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide fade">
+    <h2>Untuk Kamu 🤍</h2>
+    <p>
+      Berapa banyak kenangan yang kita punya?<br>
+      Nggak bisa dihitung.<br><br>
+      Setiap tawa, setiap cerita,
+      bahkan setiap diam bareng kamu itu berarti.<br><br>
+      I looooveeee uuuuu so much ❤️❤️❤️
+    </p>
+    <button class="btn" onclick="nextSlide()">Lanjut</button>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide fade">
+    <h2>Terakhir 💌</h2>
+    <p>
+      Terima kasih sudah jadi bagian paling
+      indah di hidupku, Royan.<br><br>
+      Dari Mahishya,
+      yang selalu sayang sama kamu ❤️
+    </p>
+    <button class="btn" onclick="reply()">Balas Sekarang 💌</button>
+  </div>
+
+</div>
+
+<script>
+  let currentSlide = 0;
+
+  function nextSlide() {
+    currentSlide++;
+    document.getElementById("slides").style.transform =
+      `translateX(-${currentSlide * 100}vw)`;
+  }
+
+  function reply() {
+    window.location.href =
+      "https://wa.me/6285788063510?text=Iyaa%20aku%20mau%20terus%20sama%20kamu%20❤️%20Hari%20ini,%20besok,%20dan%20selamanya.%20Happy%20Valentine%20sayang!";
+  }
+
+  // NO button kabur
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 80 + "%";
+    noBtn.style.top = Math.random() * 80 + "%";
+  });
+
+  // YES click
+  document.getElementById("yesBtn").onclick = () => {
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("music").play();
+  };
+
+  // Hearts generator
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+  }, 300);
+</script>
+
+</body>
+</html>
